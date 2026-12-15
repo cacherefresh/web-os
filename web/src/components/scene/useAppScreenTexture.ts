@@ -77,7 +77,7 @@ function drawApp(ctx: CanvasRenderingContext2D, screen: AppScreen, icon: HTMLIma
   ctx.strokeRect(4, 4, WIDTH - 8, HEIGHT - 8);
 }
 
-/** Link slots (Cash App donate): the icon carries the message, so draw it big. */
+/** Link slots (e.g. the slot 7 donate link): the icon carries the message, so draw it big. */
 function drawLink(ctx: CanvasRenderingContext2D, screen: AppScreen, icon: HTMLImageElement | null) {
   ctx.clearRect(0, 0, WIDTH, HEIGHT);
 

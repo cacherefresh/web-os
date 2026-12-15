@@ -34,7 +34,7 @@ export function AppList({ apps, selectedSlot, onSelect }: AppListProps) {
 
     // Only active rows compete for the live frame. An empty slot has nothing to
     // embed, so letting one win the "centred" contest would blank the preview
-    // for as long as it stayed centred. Link slots (Cash App) can't be framed
+    // for as long as it stayed centred. Link slots (e.g. Buy Me a Coffee) can't be framed
     // either, so they sit out too.
     const items = Array.from(root.querySelectorAll<HTMLElement>('[data-slot][data-active="true"]'));
     if (items.length === 0) return;
