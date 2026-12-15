@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="56" fill="#FFDD00"/>
+  <!-- steam -->
+  <g fill="none" stroke="#0D0C22" stroke-width="7" stroke-linecap="round">
+    <path d="M102 34 C92 46 112 54 102 66"/>
+    <path d="M128 28 C118 42 138 50 128 64"/>
+    <path d="M154 34 C144 46 164 54 154 66"/>
+  </g>
+  <!-- cup -->
+  <path d="M74 80 H182 L170 168 C168 180 160 186 148 186 H108 C96 186 88 180 86 168 Z" fill="#FFFFFF" stroke="#0D0C22" stroke-width="7" stroke-linejoin="round"/>
+  <rect x="68" y="74" width="120" height="16" rx="6" fill="#0D0C22"/>
+  <path d="M84 108 H172 L164 160 H92 Z" fill="#FF813F"/>
+  <text x="128" y="230" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="38" letter-spacing="1" fill="#0D0C22">DONATE</text>
+</svg>

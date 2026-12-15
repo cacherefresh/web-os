@@ -71,7 +71,7 @@ to idiomatic modern JS (ESM, Vite) for anything in `web/`.
    [[vault/Decisions/2026-08-06b - Rail and frame UI redesign]]. Because apps are embedded, an app
    repo that serves `X-Frame-Options` or a CSP `frame-ancestors` directive will render blank in
    both the preview and the frame. The one exception is a **link slot** (`"kind": "link"` in
-   `apps.json`, e.g. slot 7's Cash App donate), which opens its URL in a new tab because the
+   `apps.json`, e.g. slot 7's Buy Me a Coffee donate), which opens its URL in a new tab because the
    destination refuses framing — see
    [[vault/Decisions/2026-11-19b - Link slots for non-embeddable destinations]].
 

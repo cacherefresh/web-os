@@ -11,8 +11,8 @@ export interface AppScreen {
   status: "active" | "empty";
   /**
    * `"app"` — an embeddable site, loaded in place in the app frame.
-   * `"link"` — a destination that can't be framed (e.g. Cash App sends
-   * `X-Frame-Options: DENY`), so selecting it opens `url` in a new tab instead.
+   * `"link"` — a destination that can't be framed (e.g. Buy Me a Coffee
+   * sends `X-Frame-Options: SAMEORIGIN`), so selecting it opens `url` in a new tab instead.
    */
   kind: "app" | "link";
   /** Secondary line shown under the name; falls back to `repo`. */

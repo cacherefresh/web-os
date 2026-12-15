@@ -15,7 +15,7 @@ The 9 slots on the web-os grid. This table is the human-readable mirror of
 | 4    | YuVi_Rays         | [cacherefresh/YuVi_Rays](https://github.com/cacherefresh/YuVi_Rays) | yuvi-rays-dvs.cacherefresh.io | active — live site 200; repo also has a matching `web/CNAME` (informational only — Actions deploy) |
 | 5    | Guilds            | [cacherefresh/Guilds](https://github.com/cacherefresh/Guilds) | guilds.cacherefresh.io | active — domain given by owner, live site 200; no CNAME file in the repo, which is fine (Actions deploy, domain set in Settings → Pages) |
 | 6    | About Me (repo `robertcoffman`) | [cacherefresh/robertcoffman](https://github.com/cacherefresh/robertcoffman) | robertcoffman.cacherefresh.io | active |
-| 7    | Donate (link slot) | — (not a repo) | [cash.app/$cacherefresh](https://cash.app/$cacherefresh) | active — `"kind": "link"`: Cash App sends `X-Frame-Options: DENY`, so it opens in a new tab instead of the frame. Icon is local: `web/public/cashapp-donate.svg`. Slot 7 chosen by owner on purpose |
+| 7    | Donate (link slot) | — (not a repo) | [buymeacoffee.com/cacherefresh](https://buymeacoffee.com/cacherefresh) | active — `"kind": "link"`: Buy Me a Coffee sends `X-Frame-Options: SAMEORIGIN`, so it opens in a new tab instead of the frame. Icon is local: `web/public/buymeacoffee-donate.svg`. Was Cash App until 2026-12-15. Slot 7 chosen by owner on purpose |
 | 8    | —                 | —           | —         | empty  |
 | 9    | —                 | —           | —         | empty  |
 

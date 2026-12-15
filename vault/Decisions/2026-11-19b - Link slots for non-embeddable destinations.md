@@ -27,3 +27,10 @@ does (decision 5 in `AGENTS.md`).
 
 The icon is a hand-made SVG in Cash App's green with a `$` and "DONATE". It is not Cash App's
 official asset. Swap in the official mark or the owner's Cash App QR code by replacing that file.
+
+## Update 2026-12-15
+
+Slot 7 now points at Buy Me a Coffee (`https://buymeacoffee.com/cacherefresh`) instead of Cash App.
+It's still a link slot, because Buy Me a Coffee sends `X-Frame-Options: SAMEORIGIN`. The icon is
+now `web/public/buymeacoffee-donate.svg`: a hand-made yellow coffee cup with "DONATE", not BMC's
+official asset. `cashapp-donate.svg` was removed.

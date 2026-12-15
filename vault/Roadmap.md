@@ -137,7 +137,8 @@ Kept honest: this reflects what's actually built, not the full vision. Update it
       `YuVi_Rays`, `Guilds`, then `robertcoffman`. All five verified live (200), iframe-embeddable,
       and serving their registered favicon.
 - [x] Slot 7 is a Cash App donate link (`cash.app/$cacherefresh`) — first `"kind": "link"` slot,
-      opens in a new tab since Cash App can't be framed (2026-11-19). See
+      opens in a new tab since Cash App can't be framed (2026-11-19). Switched to Buy Me a Coffee
+      (`buymeacoffee.com/cacherefresh`, also unframeable) on 2026-12-15. See
       [[Decisions/2026-11-19b - Link slots for non-embeddable destinations]].
 - [x] Slots reordered (2026-11-19): 1 `InsulinPlant`, 2 `AI-Paladin`, 3 `America_TwoDotZero`,
       4 `YuVi_Rays`, 5 `Guilds`, 6 `robertcoffman`, 7 Donate.

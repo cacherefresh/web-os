@@ -61,7 +61,7 @@ skill only wires up metadata (see `vault/Decisions/2026-07-13 - Architecture Dec
 
 If the destination isn't an app repo and can't be framed (e.g. a payment page), it can still take a
 slot as `"kind": "link"` with a `caption` and a local icon in `web/public/` — it opens in a new tab.
-Slot 7 (Cash App donate) is the example. Don't overwrite it as if it were empty.
+Slot 7 (Buy Me a Coffee donate) is the example. Don't overwrite it as if it were empty.
 
 ## Out of scope
 

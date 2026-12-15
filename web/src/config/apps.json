@@ -8,7 +8,7 @@
     { "slot": 4, "name": "YuVi_Rays", "tag": "vm-4: Music", "repo": "cacherefresh/YuVi_Rays", "url": "https://yuvi-rays-dvs.cacherefresh.io", "faviconUrl": "https://yuvi-rays-dvs.cacherefresh.io/icons/favicon/apple-touch-icon.png", "status": "active" },
     { "slot": 5, "name": "Guilds", "tag":"vm-5: VideoGames","repo": "cacherefresh/Guilds", "url": "https://guilds.cacherefresh.io", "faviconUrl": "https://guilds.cacherefresh.io/favicon.png", "status": "active" },
     { "slot": 6, "name": "About Me", "tag": "vm-6 ~$ whoami", "repo": "cacherefresh/robertcoffman", "url": "https://robertcoffman.cacherefresh.io", "faviconUrl": "https://robertcoffman.cacherefresh.io/favicon.ico", "status": "active" },
-    { "slot": 7, "name": "Donate", "tag": "SLOT-LUCKY#777", "kind": "link", "caption": "Cash App · $cacherefresh", "repo": null, "url": "https://cash.app/$cacherefresh", "faviconUrl": "/cashapp-donate.svg", "status": "active" },
+    { "slot": 7, "name": "Donate", "tag": "SLOT-LUCKY#777", "kind": "link", "caption": "Buy Me a Coffee · cacherefresh", "repo": null, "url": "https://buymeacoffee.com/cacherefresh", "faviconUrl": "/buymeacoffee-donate.svg", "status": "active" },
     { "slot": 8, "name": null, "repo": null, "url": null, "faviconUrl": null, "status": "empty" },
     { "slot": 9, "name": null, "repo": null, "url": null, "faviconUrl": null, "status": "empty" }
   ]

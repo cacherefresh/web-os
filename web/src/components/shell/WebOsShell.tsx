@@ -22,7 +22,7 @@ export function WebOsShell({ apps }: { apps: AppScreen[] }) {
 
   const selectedApp = apps.find((a) => a.slot === selectedSlot) ?? null;
 
-  // Link slots (e.g. Cash App donate) can't be framed, so they open in a new
+  // Link slots (e.g. the slot 7 donate link) can't be framed, so they open in a new
   // tab and never become the selection. The 3D ring handles its own link
   // clicks before its camera flight; this covers the drawer.
   const handleSelect = (slot: number) => {
