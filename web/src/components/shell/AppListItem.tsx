@@ -2,6 +2,7 @@
 
 import type { AppScreen } from "@/data/apps";
 import { AppPreviewFrame } from "./AppPreviewFrame";
+import { CollapsibleRailText } from "./CollapsibleRailText";
 
 export interface AppListItemProps {
   app: AppScreen;
@@ -21,17 +22,18 @@ export interface AppListItemProps {
 export function AppListItem({ app, live, selected, onSelect, onHover }: AppListItemProps) {
   const isActive = app.status === "active";
 
+  // The row is a container so its expand/collapse controls are not nested
+  // inside another button. Clicks outside those controls still select the app.
   return (
-    <button
-      type="button"
-      disabled={!isActive}
-      aria-current={selected || undefined}
+    <div
       onClick={() => isActive && onSelect(app.slot)}
       onMouseEnter={() => isActive && onHover(app.slot)}
       onMouseLeave={() => onHover(null)}
       onFocus={() => isActive && onHover(app.slot)}
       onBlur={() => onHover(null)}
-      className="group grid w-full grid-cols-[1fr_7rem] items-stretch gap-3 rounded-xl border p-2.5 text-left transition-all duration-200 enabled:hover:bg-white/[0.06] disabled:cursor-default"
+      className={`group grid w-full grid-cols-[1fr_7rem] items-stretch gap-3 rounded-xl border p-2.5 text-left transition-all duration-200 ${
+        isActive ? "cursor-pointer hover:bg-white/[0.06]" : "cursor-default"
+      }`}
       style={{
         // Accent is positional (one per slot, from `data/apps.ts`), so even the
         // empty slots stay visually distinct from one another.
@@ -44,21 +46,31 @@ export function AppListItem({ app, live, selected, onSelect, onHover }: AppListI
       {/* Left column: name pinned top, icon pinned bottom. */}
       <span className="flex min-w-0 flex-col justify-between py-0.5">
         <span className="flex min-w-0 flex-col gap-0.5">
-          <span className="truncate text-[13px] font-semibold leading-tight text-white">
-            {app.name ?? `Empty slot ${app.slot}`}
-          </span>
-          <span
-            className={`truncate ${
-              app.tag ? "font-mono text-[10px]" : "text-[9px] uppercase tracking-[0.18em]"
-            }`}
-            style={{ color: isActive ? `${app.accent}cc` : "rgba(255,255,255,0.3)" }}
+          <button
+            type="button"
+            disabled={!isActive}
+            aria-current={selected || undefined}
+            className="block w-full cursor-[inherit] truncate rounded-sm text-left text-[13px] font-semibold leading-tight text-white outline-offset-2 focus-visible:outline focus-visible:outline-1 focus-visible:outline-white disabled:cursor-default"
           >
-            {isActive ? (app.tag ?? `Slot ${app.slot}`) : "Unassigned"}
-          </span>
+            {app.name ?? `Empty slot ${app.slot}`}
+          </button>
+          <CollapsibleRailText
+            variant="tag"
+            text={isActive ? (app.tag ?? `Slot ${app.slot}`) : "Unassigned"}
+            className={app.tag ? "font-mono text-[10px]" : "text-[9px] uppercase tracking-[0.18em]"}
+            style={{ color: isActive ? `${app.accent}cc` : "rgba(255,255,255,0.3)" }}
+          />
+          {isActive && app.description && (
+            <CollapsibleRailText
+              variant="description"
+              text={app.description}
+              className="mt-1 mb-1.5 text-[11px] leading-snug text-white/80"
+            />
+          )}
         </span>
 
         <span
-          className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg text-[11px] font-bold text-white transition-transform duration-200 group-enabled:group-hover:scale-110"
+          className={`flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg text-[11px] font-bold text-white transition-transform duration-200 ${isActive ? "group-hover:scale-110" : ""}`}
           style={{ backgroundColor: `${app.accent}26`, border: `1px solid ${app.accent}80` }}
         >
           {isActive && app.faviconUrl ? (
@@ -77,6 +89,6 @@ export function AppListItem({ app, live, selected, onSelect, onHover }: AppListI
       >
         <AppPreviewFrame app={app} live={live && isActive} className="h-full w-full" />
       </span>
-    </button>
+    </div>
   );
 }

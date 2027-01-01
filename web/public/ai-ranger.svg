@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101a3a"/>
+      <stop offset="1" stop-color="#050816"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="40" fill="url(#bg)"/>
+  <rect x="3" y="3" width="250" height="250" rx="37" fill="none" stroke="#4fd1ff" stroke-opacity="0.5" stroke-width="2"/>
+  <!-- bow and arrow -->
+  <path d="M105 18 C168 35 175 101 105 118" fill="none" stroke="#4fd1ff" stroke-width="10" stroke-linecap="round"/>
+  <path d="M105 18 L105 118" fill="none" stroke="#4fd1ff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M78 68 L169 68" fill="none" stroke="#4fd1ff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M183 68 L160 54 L160 82 Z" fill="#4fd1ff"/>
+  <path d="M88 68 L76 57 M88 68 L76 79 M100 68 L88 57 M100 68 L88 79" fill="none" stroke="#4fd1ff" stroke-width="4" stroke-linecap="round"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#ffffff">
+    <text x="128" y="150" font-size="30" font-weight="900" letter-spacing="1" fill="#7ce7ff">AI-RANGER</text>
+    <text x="128" y="180" font-size="16" font-weight="800">Self-driving browser,</text>
+    <text x="128" y="203" font-size="16" font-weight="800">you approve every submit.</text>
+    <text x="128" y="234" font-size="14" font-weight="600" fill="#34d399">Firefox extension: Fenrir</text>
+  </g>
+</svg>

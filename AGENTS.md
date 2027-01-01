@@ -73,7 +73,7 @@ to idiomatic modern JS (ESM, Vite) for anything in `web/`.
    both the preview and the frame. The one exception is a **link slot** (`"kind": "link"` in
    `apps.json`, e.g. slot 7's Buy Me a Coffee donate), which opens its URL in a new tab because the
    destination refuses framing — see
-   [[vault/Decisions/2026-11-19b - Link slots for non-embeddable destinations]].
+   [[vault/Decisions/2026-11-19b - Link slots for non-embeddable destinations]]. A `mailto:` link slot opens the email client from the same tab instead.
 
 ## Repo structure
 
@@ -98,12 +98,32 @@ web-os/
 └── .claude/skills/         # project-local Claude Skills
 ```
 
+## Current app slots
+
+The final order was set by Rob on Dec 30, 2026. `web/src/config/apps.json` and
+[[vault/Apps/App Registry]] must stay in sync. `vm-N` tags follow the slot number; accent colors
+belong to the slot.
+
+| Slot | App |
+|------|-----|
+| 1 | InsulinPlant |
+| 2 | IT-Consulting (placeholder; repo pending, opens email) |
+| 3 | AI-Paladin |
+| 4 | AI-Ranger |
+| 5 | Peace-On-Earth |
+| 6 | America_TwoDotZero |
+| 7 | Donate |
+| 8 | About Me |
+| 9 | Guilds |
+
+`YuVi_Rays` was removed per Rob on Dec 30, 2026.
+
 ## Adding a new app to the grid
 
 Each of the 9 slots in `web/src/config/apps.json` needs: `name` (repo name, shown in the nav), `repo`
 (GitHub `owner/name`), `url` (`https://<subdomain>.cacherefresh.io`), and `faviconUrl`. **`repo` and
-`url` are independent — the subdomain does not have to match the repo name.** `cacherefresh/YuVi_Rays`
-deploys to `yuvi-rays-dvs.cacherefresh.io`, not `yuvi_rays.cacherefresh.io`. Never derive the
+`url` are independent — the subdomain does not have to match the repo name.** `cacherefresh/America_TwoDotZero`
+deploys to `america2dot0.cacherefresh.io`, not `america_twodotzero.cacherefresh.io`. Never derive the
 subdomain from the repo name — verify it against the live site (it must return 200) plus the repo's
 own evidence (homepage field, deploy workflow, or owner's word). **Don't treat the repo's `CNAME`
 file as the source of truth:** every app repo here deploys through `actions/deploy-pages`, which

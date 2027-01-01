@@ -142,12 +142,30 @@ Kept honest: this reflects what's actually built, not the full vision. Update it
       [[Decisions/2026-11-19b - Link slots for non-embeddable destinations]].
 - [x] Slots reordered (2026-11-19): 1 `InsulinPlant`, 2 `AI-Paladin`, 3 `America_TwoDotZero`,
       4 `YuVi_Rays`, 5 `Guilds`, 6 `robertcoffman`, 7 Donate.
-- [ ] `AI-Paladin` (slot 2) has no site yet — it's a temporary link slot to its GitHub repo with a
+- [x] Slots reordered (2026-12-30): `Guilds` moved from slot 5 to slot 9 (the last slot, at the bottom
+      of the left rail), which was empty. `AI-Ranger` (`cacherefresh/AI-Ranger`) took slot 5. All other
+      slots unchanged.
+- [x] Final slot order set by Rob on Dec 30, 2026: 1 `InsulinPlant`, 2 `IT-Consulting` (placeholder),
+      3 `AI-Paladin`, 4 `AI-Ranger`, 5 `Peace-On-Earth` (`cacherefresh/Peace-On-Earth`),
+      6 `America_TwoDotZero`, 7 Donate, 8 `About Me`, 9 `Guilds`. `vm-N` tags follow each app's new
+      slot; accent colors stay with the slot numbers. `YuVi_Rays` was removed per Rob on Dec 30, 2026.
+- [ ] `AI-Paladin` (slot 3) has no site yet — it's a temporary link slot to its GitHub repo with a
       placeholder logo (`web/public/ai-paladin.svg`). When it deploys, switch it to `"kind": "app"`
       with its real subdomain and declared favicon.
+- [ ] `AI-Ranger` (slot 4) has no site yet — it's a temporary link slot to its GitHub repo with a
+      placeholder logo (`web/public/ai-ranger.svg`), same pattern as `AI-Paladin`. When it deploys,
+      switch it to `"kind": "app"` with its real subdomain and declared favicon.
 - [ ] `America_TwoDotZero` and `Guilds` still declare Flutter's default favicon on their own sites —
       replace `web/favicon.png` + `web/icons/` in those repos (web-os picks it up automatically).
-- [ ] Slots 8, 9 still empty
+- [ ] `IT-Consulting` (slot 2): the repo is pending until Rob creates it. The placeholder uses
+      `web/public/it-consulting.svg` and opens an email to `consulting@cacherefresh.com`. When the repo or site
+      exists, replace the placeholder in slot 2.
+- [ ] `Peace-On-Earth` (slot 5) has no site yet — temporary link slot to its GitHub repo
+      (`https://github.com/cacherefresh/Peace-On-Earth`, verified 200; `https://github.com/cacherefresh/piece-on-earth`
+      404s) with the branding raven logo (`web/public/peace-on-earth.gif`). When it deploys, switch it to
+      `"kind": "app"` with its real subdomain and declared favicon. A `peace-on-earth.cacherefresh.io`
+      GoDaddy forward, like the existing `ai-paladin.cacherefresh.io` redirect, is an open item and needs
+      the owner's go-ahead; not configured here.
 
 See [[Architecture/Overview]] for how these pieces are meant to fit together, and
 [[Decisions/2026-07-13 - Architecture Decisions]] / [[Decisions/2026-07-13b - Adopt robertcoffman hero scene]] /
