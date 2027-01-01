@@ -34,3 +34,9 @@ Slot 7 now points at Buy Me a Coffee (`https://buymeacoffee.com/cacherefresh`) i
 It's still a link slot, because Buy Me a Coffee sends `X-Frame-Options: SAMEORIGIN`. The icon is
 now `web/public/buymeacoffee-donate.svg`: a hand-made yellow coffee cup with "DONATE", not BMC's
 official asset. `cashapp-donate.svg` was removed.
+
+## Update 2026-12-30
+
+Slot 2, `IT-Consulting`, is a placeholder linking to `mailto:consulting@cacherefresh.com` until Rob creates
+the repo. `mailto:` link slots open the email client from the same tab, without a new tab or an app
+frame. Other link slots still open in a new tab.
