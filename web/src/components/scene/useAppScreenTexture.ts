@@ -89,17 +89,41 @@ function drawLink(ctx: CanvasRenderingContext2D, screen: AppScreen, icon: HTMLIm
   const textX = iconX + iconSize + 28;
   ctx.globalAlpha = 1;
   ctx.fillStyle = "#ffffff";
-  ctx.font = "700 40px 'Segoe UI', sans-serif";
+  // Shrink long names so they stay inside the panel.
+  const nameWidth = WIDTH - textX - 24;
+  let nameSize = 40;
+  ctx.font = `700 ${nameSize}px 'Segoe UI', sans-serif`;
+  while (nameSize > 12 && ctx.measureText(screen.name ?? "").width > nameWidth) {
+    nameSize -= 1;
+    ctx.font = `700 ${nameSize}px 'Segoe UI', sans-serif`;
+  }
   ctx.fillText(screen.name ?? "", textX, HEIGHT / 2 - 18);
 
   ctx.font = "400 18px 'Segoe UI', sans-serif";
   ctx.fillStyle = "rgba(255,255,255,0.65)";
-  const [service, handle] = (screen.caption ?? "").split(" · ");
-  ctx.fillText(service ?? "", textX, HEIGHT / 2 + 16);
-  if (handle) ctx.fillText(handle, textX, HEIGHT / 2 + 40);
+  if (screen.description) {
+    const maxWidth = WIDTH - textX - 24;
+    const lines: string[] = [];
+    let line = "";
+    for (const word of screen.description.split(/\s+/)) {
+      const candidate = line ? line + " " + word : word;
+      if (line && ctx.measureText(candidate).width > maxWidth) {
+        lines.push(line);
+        line = word;
+      } else {
+        line = candidate;
+      }
+    }
+    if (line) lines.push(line);
+    lines.forEach((text, i) => ctx.fillText(text, textX, HEIGHT / 2 + 10 + i * 22, maxWidth));
+  } else {
+    const [service, handle] = (screen.caption ?? "").split(" · ");
+    ctx.fillText(service ?? "", textX, HEIGHT / 2 + 16);
+    if (handle) ctx.fillText(handle, textX, HEIGHT / 2 + 40);
+  }
 
   ctx.fillStyle = "rgba(255,255,255,0.85)";
-  ctx.fillText("tap to open ↗", textX, HEIGHT / 2 + 84);
+  ctx.fillText("tap to open ↗", textX, HEIGHT / 2 + (screen.description ? 112 : 84));
 
   ctx.strokeStyle = screen.accent;
   ctx.globalAlpha = 0.6;

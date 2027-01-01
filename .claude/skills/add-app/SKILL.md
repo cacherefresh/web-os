@@ -14,7 +14,7 @@ skill only wires up metadata (see `vault/Decisions/2026-07-13 - Architecture Dec
 - GitHub repo, as `owner/name` (the repo `name` becomes the app's display name — it must be the
   literal repo name, not a nickname)
 - **Do not assume the subdomain matches the repo name** — `repo` and `url` are independent fields.
-  `cacherefresh/YuVi_Rays` deploys to `yuvi-rays-dvs.cacherefresh.io`, not `yuvi_rays.cacherefresh.io`.
+  `cacherefresh/America_TwoDotZero` deploys to `america2dot0.cacherefresh.io`, not `america_twodotzero.cacherefresh.io`.
   Verify the subdomain against the **live site**: `curl -s -o /dev/null -w '%{http_code}'
   https://<subdomain>.cacherefresh.io` must return 200. Corroborate which repo it belongs to from the
   repo's homepage field, a comment/config in its deploy workflow, or the user's word.
@@ -30,7 +30,7 @@ skill only wires up metadata (see `vault/Decisions/2026-07-13 - Architecture Dec
   and prefer the largest PNG (usually `apple-touch-icon`, 180px — it stays sharp in the 3D panel).
   **Don't probe `/favicon.png` and stop when it returns 200:** Flutter web builds always ship the
   default Flutter-logo `favicon.png` (917 bytes) at the root even when the app declares a custom icon
-  elsewhere — that's how `YuVi_Rays` ended up showing the Flutter logo instead of its dove. Look at
+  elsewhere — this previously caused a registered app to show the Flutter logo instead of its declared icon. Look at
   the image before registering it.
 - **The site must be iframe-embeddable.** web-os embeds each app — both as a live preview in the app
   rail and full-size in the app frame — so a site that sends `X-Frame-Options` or a CSP
@@ -62,6 +62,8 @@ skill only wires up metadata (see `vault/Decisions/2026-07-13 - Architecture Dec
 If the destination isn't an app repo and can't be framed (e.g. a payment page), it can still take a
 slot as `"kind": "link"` with a `caption` and a local icon in `web/public/` — it opens in a new tab.
 Slot 7 (Buy Me a Coffee donate) is the example. Don't overwrite it as if it were empty.
+Slot 2 (`IT-Consulting`) is a placeholder that opens `mailto:rob@cacherefresh.com` from the same tab.
+Replace it in that slot only when the owner has created the IT-Consulting repo and asks for it.
 
 ## Out of scope
 

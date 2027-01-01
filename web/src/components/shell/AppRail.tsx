@@ -71,7 +71,7 @@ export function AppRail({
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "tween", duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-auto absolute inset-y-0 left-0 z-40 flex w-[19rem] max-w-[85%] flex-col border-r border-white/15 bg-[#0a0e1a]/75 backdrop-blur-xl"
+              className="pointer-events-auto absolute inset-y-0 left-0 z-40 flex w-[83.333vw] max-w-[83.333%] flex-col border-r border-white/15 bg-[#0a0e1a]/75 backdrop-blur-xl"
             >
               <header className="flex items-center justify-between border-b border-white/10 px-4 py-3">
                 <div className="flex min-w-0 flex-col">
